@@ -1,0 +1,69 @@
+"""Tests for the retry and usage handling in src.llm (no network)."""
+
+from __future__ import annotations
+
+from types import SimpleNamespace
+
+import pytest
+from google.genai import errors
+
+from src.llm import BACKOFF_SECONDS, LLM, LLMError
+
+
+class FakeModels:
+    def __init__(self, outcomes):
+        self.outcomes = list(outcomes)
+        self.configs = []
+
+    def generate_content(self, model, contents, config):
+        self.configs.append(config)
+        outcome = self.outcomes.pop(0)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+
+def make_llm(outcomes):
+    sleeps: list[float] = []
+    client = SimpleNamespace(models=FakeModels(outcomes))
+    return LLM("key", "m", "e", sleep=sleeps.append, client=client), sleeps, client
+
+
+def api_error(code):
+    return errors.APIError(code, {"error": {"code": code, "message": "x", "status": "S"}})
+
+
+def response(text="{}"):
+    meta = SimpleNamespace(prompt_token_count=50, candidates_token_count=7, thoughts_token_count=3)
+    return SimpleNamespace(text=text, usage_metadata=meta)
+
+
+def test_retries_rate_limit_then_succeeds():
+    llm, sleeps, client = make_llm([api_error(429), api_error(503), response('{"a": 1}')])
+    text, usage = llm.generate_json("p", {"type": "object"})
+    assert text == '{"a": 1}'
+    assert sleeps == [2, 4]
+    assert (usage.calls, usage.input_tokens, usage.output_tokens) == (1, 50, 10)
+    assert client.models.configs[0].temperature == 0
+
+
+def test_gives_up_after_five_retries():
+    llm, sleeps, _ = make_llm([api_error(429)] * 6)
+    with pytest.raises(LLMError) as exc:
+        llm.generate_text("p")
+    assert exc.value.code == 429
+    assert sleeps == list(BACKOFF_SECONDS)
+
+
+def test_client_errors_are_not_retried():
+    llm, sleeps, _ = make_llm([api_error(400)])
+    with pytest.raises(LLMError) as exc:
+        llm.generate_json("p", {})
+    assert exc.value.code == 400 and sleeps == []
+
+
+def test_missing_key_raises(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr("src.llm.load_dotenv", lambda: None)
+    with pytest.raises(LLMError, match="GEMINI_API_KEY"):
+        LLM.from_env()
