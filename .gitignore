@@ -1,0 +1,8 @@
+.venv/
+.env
+runs/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+eval/failures_*.csv
