@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
-from src.pipeline import run_pipeline
+import csv
+import io
+import json
+
+from src.pipeline import matrix_csv, run_pipeline
 from tests.fakes import FakeLLM
 
 SPEC = """SECTION 4 - MATERIALS
@@ -24,7 +28,7 @@ def o(rid, value, unit, quote):
             "evidence_quote": quote, "page": 1, "confidence": "high"}
 
 
-def test_full_run(make_pdf):
+def test_full_run(make_pdf, tmp_path):
     spec = make_pdf("spec_P-3101.pdf", [SPEC])
     sheet = make_pdf("Vendor_A.pdf", [SHEET])
     llm = FakeLLM([
@@ -38,9 +42,22 @@ def test_full_run(make_pdf):
                     o("5.2#1", "TEFC", None, "150 HP, TEFC, IP56"),
                     o("5.2#2", "IP56", None, "150 HP, TEFC, IP56")]},
     ])
-    result = run_pipeline(llm, spec, [sheet])
+    runs = tmp_path / "runs"
+    result = run_pipeline(llm, spec, [sheet], runs_dir=runs)
     assert len(llm.prompts) == 3
     statuses = {(cv.clause_id, cv.vendor): cv.status for cv in result.clause_verdicts}
     assert statuses == {("4.2", "Vendor A"): "DEVIATES", ("5.1", "Vendor A"): "DEVIATES",
                         ("5.2", "Vendor A"): "COMPLIES"}
     assert result.usage.calls == 3 and len(result.spec_hash) == 64
+
+    record = json.loads(next(runs.glob("run_*.json")).read_text(encoding="utf-8"))
+    assert record["model"] == "fake-model"
+    assert record["inputs"]["datasheets"][0]["vendor"] == "Vendor A"
+    assert len(record["verdicts"]) == 4 and record["usage"]["calls"] == 3
+    assert record["prompt_versions"]["check"].startswith("check-")
+
+    rows = list(csv.DictReader(io.StringIO(matrix_csv(result))))
+    assert len(rows) == 4
+    ip_row = next(r for r in rows if r["req_id"] == "5.2#2")
+    assert ip_row["status"] == "COMPLIES" and ip_row["clause_status"] == "COMPLIES"
+    assert next(r for r in rows if r["req_id"] == "5.1#1")["reason"].startswith("150 HP = 111.9 kW")
