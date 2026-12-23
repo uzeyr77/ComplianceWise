@@ -39,6 +39,43 @@ class Requirement(BaseModel):
     source_quote: str  # exact text from the spec
 
 
+Status = Literal["COMPLIES", "DEVIATES", "NOT_STATED", "NEEDS_REVIEW"]
+
+
+class Offer(BaseModel):
+    """What the LLM reads from a datasheet for one requirement. It never holds a verdict."""
+
+    req_id: str
+    clause_id: str
+    vendor: str
+    offered_value: float | str | None
+    offered_unit: str | None
+    evidence_quote: str | None
+    page: int | None  # page the LLM stated
+    confidence: Literal["high", "low"]
+
+
+class Verdict(BaseModel):
+    """Decided in Python from the requirement and the offer (FR3.2)."""
+
+    req_id: str
+    clause_id: str
+    vendor: str
+    status: Status
+    reason: str  # "150 HP = 111.9 kW > 110 kW (required <= 110 kW)"
+    offer: Offer
+    evidence_page: int | None = None  # page where Python actually found the quote (D13)
+
+
+class ClauseVerdict(BaseModel):
+    """Sub-requirement verdicts rolled up to one clause verdict per vendor (D19)."""
+
+    clause_id: str
+    vendor: str
+    status: Status
+    verdicts: list[Verdict]
+
+
 class Datasheet(BaseModel):
     """A vendor datasheet kept as whole pages (FR1.6)."""
 

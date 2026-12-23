@@ -40,4 +40,43 @@ Your previous answer failed validation with this error. Return corrected JSON on
 {error}
 """
 
-PROMPT_VERSIONS: dict[str, str] = {"extract": EXTRACT_VERSION}
+CHECK_VERSION = "check-v1"
+CHECK_PROMPT = """You read a vendor datasheet and report what it offers for each requirement.
+You do not judge compliance and you do not compare anything.
+
+For every requirement below return exactly one offer with the same req_id:
+- offered_value: the value the datasheet states for this parameter, copied as written but
+  without its unit, e.g. "150", "304 SS", "UL, CE". For operator "text" give the whole relevant
+  statement, e.g. "480 m3/h @ 33 m". null if the datasheet does not state it.
+- offered_unit: the unit written next to the value, e.g. "HP", "m3/h"; null if none.
+- evidence_quote: the exact datasheet text that states the value, copied character for character.
+  You may leave out dot leaders. null if the value is not stated.
+- page: the number from the "--- PAGE n ---" marker above the quote; null if not stated.
+- confidence: "low" if the value is inferred rather than stated, if several candidate values
+  exist, if a table row or column looks mixed up, or if a numeric value has no unit written next
+  to it while the requirement has a unit. Otherwise "high".
+
+Do not convert units, calculate, or decide whether the requirement is met.
+
+Requirements (JSON):
+{requirements}
+
+Datasheet from vendor "{vendor}":
+{datasheet}
+"""
+
+CHECK_RETRY_NOTE = EXTRACT_RETRY_NOTE
+
+BASELINE_VERSION = "baseline-v1"
+BASELINE_PROMPT = """You are evaluating vendor bids against an equipment specification.
+For every numbered clause in the specification and every vendor, decide one verdict:
+COMPLIES, DEVIATES, NOT_STATED (the datasheet does not say) or NEEDS_REVIEW (you are unsure).
+Return one row per clause and vendor with clause_id, vendor (exactly as given), verdict and a short reason.
+
+Specification:
+{spec}
+
+{datasheets}
+"""
+
+PROMPT_VERSIONS: dict[str, str] = {"extract": EXTRACT_VERSION, "check": CHECK_VERSION}
