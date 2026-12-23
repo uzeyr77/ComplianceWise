@@ -79,4 +79,19 @@ Specification:
 {datasheets}
 """
 
-PROMPT_VERSIONS: dict[str, str] = {"extract": EXTRACT_VERSION, "check": CHECK_VERSION}
+QA_VERSION = "qa-v1"
+QA_PROMPT = """Answer the question using only the specification clauses below.
+
+- Use no outside knowledge. Do not calculate or convert units.
+- End every statement in the answer with its source as [clause, page], e.g. [5.1, p2].
+- citations: every clause you used, with the page shown in its header.
+- If the clauses do not answer the question, set found to false, citations to an empty list
+  and answer to "Not found in this spec."
+
+Question: {question}
+
+Clauses:
+{clauses}
+"""
+
+PROMPT_VERSIONS: dict[str, str] = {"extract": EXTRACT_VERSION, "check": CHECK_VERSION, "qa": QA_VERSION}

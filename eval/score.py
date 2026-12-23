@@ -112,6 +112,52 @@ def consistency(runs: list[dict[Key, str]]) -> float | None:
     return sum(1 for k in keys if len({run.get(k) for run in runs}) == 1) / len(keys)
 
 
+NOT_FOUND = "NOT_FOUND"
+
+
+@dataclass(frozen=True)
+class QALabel:
+    question: str
+    expected_clause: str  # a clause ID, or NOT_FOUND
+
+
+def load_qa_labels(path: Path = LABELS_DIR / "qa.csv") -> list[QALabel]:
+    """Load question, expected_clause."""
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        return [QALabel(row["question"].strip(), row["expected_clause"].strip())
+                for row in csv.DictReader(f) if row["question"].strip()]
+
+
+@dataclass
+class QAScore:
+    refusal: float | None  # unanswerable questions that returned the exact refusal string
+    accuracy: float | None  # answerable questions whose citations include the expected clause
+    failures: list[dict[str, str]]
+
+
+def score_qa(results: list[tuple[QALabel, str, list[str]]], refusal_text: str) -> QAScore:
+    """Score (label, answer text, cited clause IDs) triples (D27)."""
+    unanswerable = [(l, t, c) for l, t, c in results if l.expected_clause.upper() == NOT_FOUND]
+    answerable = [(l, t, c) for l, t, c in results if l.expected_clause.upper() != NOT_FOUND]
+    failures = []
+    refused = 0
+    for label, text, _ in unanswerable:
+        if text == refusal_text:
+            refused += 1
+        else:
+            failures.append({"clause_id": "QA", "vendor": "", "expected": NOT_FOUND,
+                             "actual": text[:200], "notes": label.question})
+    cited_ok = 0
+    for label, text, cited in answerable:
+        if label.expected_clause in cited:
+            cited_ok += 1
+        else:
+            failures.append({"clause_id": "QA", "vendor": "", "expected": label.expected_clause,
+                             "actual": ",".join(cited) or text[:200], "notes": label.question})
+    return QAScore(refused / len(unanswerable) if unanswerable else None,
+                   cited_ok / len(answerable) if answerable else None, failures)
+
+
 def write_failures(failures: list[dict[str, str]], path: Path) -> None:
     """Write the per-row failure file for manual error analysis."""
     with path.open("w", newline="", encoding="utf-8") as f:

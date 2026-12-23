@@ -1,0 +1,6 @@
+[server]
+# Local single-user tool: do not listen on other network interfaces.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false

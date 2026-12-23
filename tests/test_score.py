@@ -7,7 +7,7 @@ import csv
 import pytest
 
 from eval.score import (
-    VerdictLabel, append_result, citation_correctness, consistency, extraction_recall,
+    QALabel, VerdictLabel, append_result, score_qa, citation_correctness, consistency, extraction_recall,
     load_verdict_labels, missed_clauses, score_verdicts,
 )
 
@@ -51,6 +51,19 @@ def test_citation_and_consistency():
             {("1", "a"): "COMPLIES", ("2", "a"): "DEVIATES"}]
     assert consistency(runs) == 0.5
     assert consistency(runs[:1]) is None
+
+
+def test_score_qa_refusal_and_citations():
+    refusal = "Not found in this spec."
+    results = [
+        (QALabel("max motor?", "5.1"), "110 kW [5.1, p2]", ["5.1"]),
+        (QALabel("sleeve?", "4.2"), "something [3.3, p1]", ["3.3"]),
+        (QALabel("paint?", "NOT_FOUND"), refusal, []),
+        (QALabel("warranty?", "not_found"), "Two years.", []),
+    ]
+    scored = score_qa(results, refusal)
+    assert scored.refusal == 0.5 and scored.accuracy == 0.5
+    assert len(scored.failures) == 2
 
 
 def test_append_result_writes_header_once(tmp_path):

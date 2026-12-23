@@ -13,12 +13,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from eval.score import (
-    Key, append_result, citation_correctness, consistency, extraction_recall, load_verdict_labels,
-    missed_clauses, score_verdicts, vendor_key, write_failures,
+    LABELS_DIR, Key, QAScore, append_result, citation_correctness, consistency, extraction_recall,
+    load_qa_labels, load_verdict_labels, missed_clauses, score_qa, score_verdicts, vendor_key,
+    write_failures,
 )
 from src.llm import LLM, Usage
 from src.pipeline import PipelineResult, run_pipeline
 from src.prompts import PROMPT_VERSIONS
+from src.qa import REFUSAL, answer_question
+from src.retrieve import HybridIndex
+from src.runlog import qa_record, write_record
 
 EVAL_DIR = Path(__file__).parent
 CONSISTENCY_RUNS = 3
@@ -41,6 +45,22 @@ def citation_pairs(result: PipelineResult) -> list[tuple[int | None, int | None]
     return [(v.offer.page, v.evidence_page) for v in result.verdicts if v.offer.evidence_quote]
 
 
+def run_qa(llm: LLM, result: PipelineResult) -> tuple[QAScore | None, Usage]:
+    """Answer every question in eval/labels/qa.csv, if it exists, and score the answers."""
+    path = LABELS_DIR / "qa.csv"
+    if not path.exists():
+        logging.warning("No %s; Q&A metrics left blank.", path)
+        return None, Usage()
+    index, usage = HybridIndex.build(llm, result.chunks, result.spec_hash)
+    triples = []
+    for label in load_qa_labels(path):
+        answer = answer_question(llm, index, label.question)
+        write_record("qa", qa_record(answer, llm.model, result.spec_hash))
+        usage = usage + answer.usage
+        triples.append((label, answer.text, [c for c, _ in answer.citations]))
+    return score_qa(triples, REFUSAL), usage
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Score the pipeline against eval/labels.")
     parser.add_argument("--version", required=True)
@@ -58,8 +78,10 @@ def main(argv: list[str] | None = None) -> None:
     first = runs[0]
     extracted = {r.clause_id for r in first.extraction.requirements}
     scored = score_verdicts(predictions(first), labels)
-    write_failures(scored.failures, EVAL_DIR / f"failures_{args.version}.csv")
-    usage = sum((r.usage for r in runs), Usage())
+    qa_score, qa_usage = run_qa(llm, first)
+    write_failures(scored.failures + (qa_score.failures if qa_score else []),
+                   EVAL_DIR / f"failures_{args.version}.csv")
+    usage = sum((r.usage for r in runs), qa_usage)
     row = {
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "version": args.version, "system": "pipeline", "note": args.note, "model": llm.model,
@@ -68,13 +90,15 @@ def main(argv: list[str] | None = None) -> None:
         "false_complies": scored.false_complies, "verdict_accuracy": scored.accuracy,
         "citation_correctness": citation_correctness(citation_pairs(first)),
         "consistency": consistency([predictions(r) for r in runs]) if args.consistency else None,
+        "qa_refusal": qa_score.refusal if qa_score else None,
+        "qa_accuracy": qa_score.accuracy if qa_score else None,
         "labelled_rows": len(labels), "llm_calls": usage.calls,
         "input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens,
         "seconds": round(sum(r.seconds for r in runs), 1),
     }
     append_result(row)
     for key in ("extraction_recall", "false_complies", "verdict_accuracy", "citation_correctness",
-                "consistency", "llm_calls", "input_tokens", "output_tokens", "seconds"):
+                "consistency", "qa_refusal", "qa_accuracy", "llm_calls", "input_tokens", "output_tokens", "seconds"):
         print(f"{key:>22}: {row[key]}")
     print(f"{'missed clauses':>22}: {missed_clauses(extracted, labels) or 'none'}")
     print(f"Failures written to eval/failures_{args.version}.csv")
