@@ -7,7 +7,8 @@ import csv
 import pytest
 
 from eval.score import (
-    VerdictLabel, append_result, extraction_recall, load_verdict_labels, missed_clauses,
+    VerdictLabel, append_result, citation_correctness, consistency, extraction_recall,
+    load_verdict_labels, missed_clauses, score_verdicts,
 )
 
 LABELS = [VerdictLabel("3.1", "Vendor A", "NEEDS_REVIEW", ""),
@@ -29,6 +30,27 @@ def test_load_labels_validates_status(tmp_path):
     path.write_text("clause_id,vendor,expected_verdict,notes\n5.1,Vendor A,MAYBE,\n")
     with pytest.raises(ValueError):
         load_verdict_labels(path)
+
+
+def test_score_verdicts_counts_false_complies_and_missing():
+    predicted = {("3.1", "vendor a"): "NEEDS_REVIEW", ("3.1", "vendor b"): "COMPLIES",
+                 ("9.9", "vendor a"): "DEVIATES"}
+    scored = score_verdicts(predicted, LABELS)
+    assert scored.false_complies == 1
+    assert scored.accuracy == 1 / 3  # 5.1/Vendor A missing counts as wrong
+    actuals = {(f["clause_id"], f["actual"]) for f in scored.failures}
+    assert ("5.1", "MISSING") in actuals and ("9.9", "DEVIATES") in actuals
+    assert next(f for f in scored.failures if f["clause_id"] == "9.9")["expected"] == "UNLABELLED"
+
+
+def test_citation_and_consistency():
+    assert citation_correctness([(1, 1), (1, 2), (3, None), (2, 2)]) == 0.5
+    assert citation_correctness([]) is None
+    runs = [{("1", "a"): "COMPLIES", ("2", "a"): "DEVIATES"},
+            {("1", "a"): "COMPLIES", ("2", "a"): "NEEDS_REVIEW"},
+            {("1", "a"): "COMPLIES", ("2", "a"): "DEVIATES"}]
+    assert consistency(runs) == 0.5
+    assert consistency(runs[:1]) is None
 
 
 def test_append_result_writes_header_once(tmp_path):
