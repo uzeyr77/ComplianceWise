@@ -22,6 +22,12 @@ def test_answer_with_valid_citation(tmp_path):
     assert "[clause 5.1 | page 2]" in llm.prompts[0]
 
 
+def test_decorated_citation_is_accepted(tmp_path):
+    answer, _ = ask({"found": True, "answer": "110 kW [5.1, p2].",
+                     "citations": [{"clause_id": "clause 5.1 | page 2", "page": 2}]}, tmp_path)
+    assert answer.found and answer.citations == [("5.1", 2)]
+
+
 def test_not_found_returns_exact_refusal(tmp_path):
     answer, _ = ask({"found": False, "answer": "No idea.", "citations": []}, tmp_path)
     assert answer.text == REFUSAL and not answer.found

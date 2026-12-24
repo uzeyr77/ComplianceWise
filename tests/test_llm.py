@@ -62,6 +62,41 @@ def test_client_errors_are_not_retried():
     assert exc.value.code == 400 and sleeps == []
 
 
+class TransportError(Exception):
+    """Stands in for the SDK transport library's base network error."""
+
+
+class ReadError(TransportError):
+    pass
+
+
+def test_network_errors_and_504_are_retried():
+    llm, sleeps, _ = make_llm([ReadError("connection aborted"), api_error(504), response()])
+    llm.generate_text("p")
+    assert sleeps == [2, 4]
+
+
+def test_network_error_gives_llm_error_after_retries():
+    llm, sleeps, _ = make_llm([ReadError("x")] * 6)
+    with pytest.raises(LLMError, match="Network error"):
+        llm.generate_text("p")
+    assert len(sleeps) == 5
+
+
+def test_other_exceptions_are_not_retried():
+    llm, sleeps, _ = make_llm([KeyError("bug")])
+    with pytest.raises(KeyError):
+        llm.generate_text("p")
+    assert sleeps == []
+
+
+def test_thinking_level_is_passed_when_set():
+    llm, _, client = make_llm([response()])
+    llm.thinking_level = "low"
+    llm.generate_text("p")
+    assert client.models.configs[0].thinking_config.thinking_level.value.lower() == "low"
+
+
 def test_missing_key_raises(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.setattr("src.llm.load_dotenv", lambda: None)

@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-EXTRACT_VERSION = "extract-v1"
+EXTRACT_VERSION = "extract-v2"
 EXTRACT_PROMPT = """You extract checkable requirements from one section of an equipment specification.
 
 Rules:
 - Return one item per requirement. A clause may hold several requirements. For example
   "Enclosure: TEFC, minimum IP55" is an enclosure requirement and an IP rating requirement:
   return two items with the same clause_id.
-- clause_id: the clause number exactly as shown in the brackets.
+- clause_id: the clause number only, e.g. "5.1" (not "clause 5.1 | page 2").
 - parameter: a short name for what is constrained, e.g. "Motor rating", "Shaft sleeve material".
 - operator:
   ">="       a minimum ("minimum", "at least", "not less than").
@@ -79,12 +79,13 @@ Specification:
 {datasheets}
 """
 
-QA_VERSION = "qa-v1"
+QA_VERSION = "qa-v2"
 QA_PROMPT = """Answer the question using only the specification clauses below.
 
 - Use no outside knowledge. Do not calculate or convert units.
 - End every statement in the answer with its source as [clause, page], e.g. [5.1, p2].
-- citations: every clause you used, with the page shown in its header.
+- citations: every clause you used: clause_id is the clause number only (e.g. "5.1") and page
+  is the page shown in its header.
 - If the clauses do not answer the question, set found to false, citations to an empty list
   and answer to "Not found in this spec."
 

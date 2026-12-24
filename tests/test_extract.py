@@ -38,6 +38,13 @@ def test_one_call_per_section_and_multi_requirement_clause():
     assert "SECTION 5 - MOTOR" in llm.prompts[0]
 
 
+def test_decorated_clause_id_is_reduced_to_number():
+    data = {"requirements": [item("clause 5.1 | page 2", "Motor rating", "<=", 110, "kW",
+                                  "Motor rating shall not exceed 110 kW.")]}
+    reqs = extract_requirements(FakeLLM([data]), CHUNKS).requirements
+    assert [(r.clause_id, r.req_id) for r in reqs] == [("5.1", "5.1#1")]
+
+
 def test_fabricated_quote_is_dropped():
     bad = {"requirements": [item("5.1", "Motor rating", "<=", 110, "kW", "Motor shall not exceed 110 kW")]}
     result = extract_requirements(FakeLLM([bad]), CHUNKS)
