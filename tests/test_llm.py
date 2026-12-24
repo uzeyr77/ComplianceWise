@@ -83,6 +83,15 @@ def test_network_error_gives_llm_error_after_retries():
     assert len(sleeps) == 5
 
 
+def test_daily_quota_fails_fast_with_clear_message():
+    daily = errors.APIError(429, {"error": {"code": 429, "message": "Quota exceeded", "status": "R",
+                                            "details": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}})
+    llm, sleeps, _ = make_llm([daily])
+    with pytest.raises(LLMError, match="Daily Gemini quota"):
+        llm.generate_text("p")
+    assert sleeps == []
+
+
 def test_other_exceptions_are_not_retried():
     llm, sleeps, _ = make_llm([KeyError("bug")])
     with pytest.raises(KeyError):

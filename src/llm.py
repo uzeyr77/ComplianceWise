@@ -95,6 +95,10 @@ class LLM:
             try:
                 return call()
             except errors.APIError as exc:
+                if exc.code == 429 and "PerDay" in str(exc.details):
+                    raise LLMError(f"Daily Gemini quota used up for {self.model}; it resets in hours, "
+                                   "so retrying now will not help. Try tomorrow or set GEMINI_MODEL "
+                                   "to another model (each model has its own quota).", 429) from exc
                 if exc.code not in RETRY_CODES or last:
                     raise LLMError(f"Gemini API error {exc.code}: {exc.message}", exc.code) from exc
                 problem = f"Gemini API returned {exc.code}"

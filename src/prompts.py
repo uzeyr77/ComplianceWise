@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-EXTRACT_VERSION = "extract-v2"
+EXTRACT_VERSION = "extract-v3"
 EXTRACT_PROMPT = """You extract checkable requirements from one section of an equipment specification.
 
 Rules:
@@ -21,8 +21,10 @@ Rules:
              ("450 m3/h at 32 m TDH"), conditional or qualitative requirements, or anything
              the other operators cannot express.
 - value: a number (without its unit) for numeric limits; a string for one text value;
-  a list of strings for one_of and includes. For an IP rating use the string, e.g. "IP55",
-  with operator ">=" and unit null. For operator "text" use the requirement wording.
+  a list of strings for one_of and includes. List items are short names only, as they would
+  appear in a list on a datasheet: "Motor shall be CSA certified for use in Canada" gives
+  includes ["CSA"], not ["CSA certified for use in Canada"]. For an IP rating use the string,
+  e.g. "IP55", with operator ">=" and unit null. For operator "text" use the requirement wording.
 - unit: the unit exactly as written in the spec ("kW", "m3/h", "rpm", "%", "V"); null if none.
 - source_quote: copy the exact words of the clause that state this requirement, character for
   character. Do not paraphrase, fix typos or join text from different places.
