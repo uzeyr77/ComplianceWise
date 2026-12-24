@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Protocol
@@ -101,6 +102,17 @@ def format_clauses(chunks: list[Chunk]) -> str:
     return "\n\n".join(f"[clause {c.clause_id} | page {c.page}]\n{_body(c)}" for c in chunks)
 
 
+CLAUSE_NUMBER_RE = re.compile(r"\d+(?:\.\d+){0,2}")
+
+
+def clause_number(text: str) -> str:
+    """The clause number in a model-written ID: 'clause 5.1 | page 2' -> '5.1'.
+
+    The ID must still match a clause in the section, so this cannot invent one."""
+    match = CLAUSE_NUMBER_RE.search(text)
+    return match.group(0) if match else text.strip()
+
+
 def _coerce_value(operator: str, value: float | str | list[str]) -> float | str | list[str]:
     if operator in ("one_of", "includes") and isinstance(value, str):
         return [value]
@@ -116,16 +128,17 @@ def to_requirements(items: list[_UnionItem] | list[_SplitItem], chunks: list[Chu
     counters: dict[str, int] = defaultdict(int)
     requirements, dropped = [], []
     for item in items:
-        parts = texts.get(item.clause_id)
+        clause_id = clause_number(item.clause_id)
+        parts = texts.get(clause_id)
         if not parts:
             dropped.append(f"{item.clause_id}: clause not in this section")
             continue
         if not quote_in(item.source_quote, "\n".join(c.text for c in parts)):
-            dropped.append(f"{item.clause_id}: source_quote not found in clause text")
+            dropped.append(f"{clause_id}: source_quote not found in clause text")
             continue
-        counters[item.clause_id] += 1
+        counters[clause_id] += 1
         requirements.append(Requirement(
-            req_id=f"{item.clause_id}#{counters[item.clause_id]}", clause_id=item.clause_id,
+            req_id=f"{clause_id}#{counters[clause_id]}", clause_id=clause_id,
             parameter=item.parameter, operator=item.operator,
             value=_coerce_value(item.operator, item.merged_value()), unit=item.unit,
             page=parts[0].page, source_quote=item.source_quote))

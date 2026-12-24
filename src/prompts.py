@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-EXTRACT_VERSION = "extract-v1"
+EXTRACT_VERSION = "extract-v3"
 EXTRACT_PROMPT = """You extract checkable requirements from one section of an equipment specification.
 
 Rules:
 - Return one item per requirement. A clause may hold several requirements. For example
   "Enclosure: TEFC, minimum IP55" is an enclosure requirement and an IP rating requirement:
   return two items with the same clause_id.
-- clause_id: the clause number exactly as shown in the brackets.
+- clause_id: the clause number only, e.g. "5.1" (not "clause 5.1 | page 2").
 - parameter: a short name for what is constrained, e.g. "Motor rating", "Shaft sleeve material".
 - operator:
   ">="       a minimum ("minimum", "at least", "not less than").
@@ -21,8 +21,10 @@ Rules:
              ("450 m3/h at 32 m TDH"), conditional or qualitative requirements, or anything
              the other operators cannot express.
 - value: a number (without its unit) for numeric limits; a string for one text value;
-  a list of strings for one_of and includes. For an IP rating use the string, e.g. "IP55",
-  with operator ">=" and unit null. For operator "text" use the requirement wording.
+  a list of strings for one_of and includes. List items are short names only, as they would
+  appear in a list on a datasheet: "Motor shall be CSA certified for use in Canada" gives
+  includes ["CSA"], not ["CSA certified for use in Canada"]. For an IP rating use the string,
+  e.g. "IP55", with operator ">=" and unit null. For operator "text" use the requirement wording.
 - unit: the unit exactly as written in the spec ("kW", "m3/h", "rpm", "%", "V"); null if none.
 - source_quote: copy the exact words of the clause that state this requirement, character for
   character. Do not paraphrase, fix typos or join text from different places.
@@ -79,12 +81,13 @@ Specification:
 {datasheets}
 """
 
-QA_VERSION = "qa-v1"
+QA_VERSION = "qa-v2"
 QA_PROMPT = """Answer the question using only the specification clauses below.
 
 - Use no outside knowledge. Do not calculate or convert units.
 - End every statement in the answer with its source as [clause, page], e.g. [5.1, p2].
-- citations: every clause you used, with the page shown in its header.
+- citations: every clause you used: clause_id is the clause number only (e.g. "5.1") and page
+  is the page shown in its header.
 - If the clauses do not answer the question, set found to false, citations to an empty list
   and answer to "Not found in this spec."
 
