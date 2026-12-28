@@ -16,9 +16,9 @@ CHUNKS = [
 ]
 
 
-def item(clause_id, parameter, operator, value, unit, quote):
+def item(clause_id, parameter, operator, value, unit, quote, confidence="high"):
     return {"clause_id": clause_id, "parameter": parameter, "operator": operator,
-            "value": value, "unit": unit, "source_quote": quote}
+            "value": value, "unit": unit, "source_quote": quote, "confidence": confidence}
 
 
 GOOD = {"requirements": [
@@ -73,7 +73,8 @@ def test_section_skipped_after_second_failure():
 def test_falls_back_to_split_schema_on_400():
     split = {"requirements": [
         {"clause_id": "5.3", "parameter": "Certification", "operator": "includes",
-         "value_list": ["CSA"], "unit": None, "source_quote": "CSA certified"}]}
+         "value_list": ["CSA"], "unit": None, "source_quote": "CSA certified",
+         "confidence": "high"}]}
     chunks = [Chunk(doc_id="s", clause_id="5.3", section_title=M, page=2,
                     text=f"{M}\n5.3  Motor shall be CSA certified.")]
     llm = FakeLLM([LLMError("schema", 400), split])

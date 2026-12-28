@@ -12,6 +12,7 @@ STATUSES = {"COMPLIES", "DEVIATES", "NOT_STATED", "NEEDS_REVIEW"}
 RESULT_COLUMNS = [
     "timestamp", "version", "system", "note", "model", "prompt_versions",
     "extraction_recall", "false_complies", "verdict_accuracy", "citation_correctness",
+    "requirement_accuracy", "requirement_low_conf_recall", "offer_accuracy", "offer_low_conf_recall",
     "consistency", "qa_refusal", "qa_accuracy", "labelled_rows",
     "llm_calls", "input_tokens", "output_tokens", "seconds",
 ]
@@ -156,14 +157,6 @@ def score_qa(results: list[tuple[QALabel, str, list[str]]], refusal_text: str) -
                              "actual": ",".join(cited) or text[:200], "notes": label.question})
     return QAScore(refused / len(unanswerable) if unanswerable else None,
                    cited_ok / len(answerable) if answerable else None, failures)
-
-
-def write_failures(failures: list[dict[str, str]], path: Path) -> None:
-    """Write the per-row failure file for manual error analysis."""
-    with path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["clause_id", "vendor", "expected", "actual", "notes"])
-        writer.writeheader()
-        writer.writerows(failures)
 
 
 def append_result(row: dict[str, object], path: Path = RESULTS_CSV) -> None:

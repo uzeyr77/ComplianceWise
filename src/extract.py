@@ -6,7 +6,7 @@ import logging
 import re
 from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Protocol
+from typing import Literal, Protocol
 
 from pydantic import BaseModel, ValidationError, model_validator
 
@@ -31,6 +31,8 @@ class _UnionItem(BaseModel):
     value: float | str | list[str]
     unit: str | None
     source_quote: str
+    confidence: Literal["high", "low"]
+    confidence_note: str | None = None
 
     def merged_value(self) -> float | str | list[str]:
         return self.value
@@ -47,6 +49,8 @@ class _SplitItem(BaseModel):
     value_list: list[str] | None = None
     unit: str | None
     source_quote: str
+    confidence: Literal["high", "low"]
+    confidence_note: str | None = None
 
     @model_validator(mode="after")
     def _one_value(self) -> _SplitItem:
@@ -141,7 +145,8 @@ def to_requirements(items: list[_UnionItem] | list[_SplitItem], chunks: list[Chu
             req_id=f"{clause_id}#{counters[clause_id]}", clause_id=clause_id,
             parameter=item.parameter, operator=item.operator,
             value=_coerce_value(item.operator, item.merged_value()), unit=item.unit,
-            page=parts[0].page, source_quote=item.source_quote))
+            page=parts[0].page, source_quote=item.source_quote, confidence=item.confidence,
+            confidence_note=item.confidence_note if item.confidence == "low" else None))
     return requirements, dropped
 
 

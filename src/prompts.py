@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-EXTRACT_VERSION = "extract-v3"
+EXTRACT_VERSION = "extract-v4"
 EXTRACT_PROMPT = """You extract checkable requirements from one section of an equipment specification.
 
 Rules:
@@ -28,6 +28,12 @@ Rules:
 - unit: the unit exactly as written in the spec ("kW", "m3/h", "rpm", "%", "V"); null if none.
 - source_quote: copy the exact words of the clause that state this requirement, character for
   character. Do not paraphrase, fix typos or join text from different places.
+- confidence: "low" if the requirement is unclear: the value or limit is inferred rather than
+  stated, a numeric limit has no unit, more than one value could be meant, the wording does not
+  make clear whether it is a minimum, a maximum or an exact value, or the text looks garbled or
+  cut off. Otherwise "high".
+- confidence_note: when confidence is "low", one short sentence saying what is unclear;
+  otherwise null.
 - Do not convert units or calculate anything.
 - Skip commercial terms (price, delivery, warranty) and clauses that state no requirement.
 
@@ -42,7 +48,7 @@ Your previous answer failed validation with this error. Return corrected JSON on
 {error}
 """
 
-CHECK_VERSION = "check-v1"
+CHECK_VERSION = "check-v2"
 CHECK_PROMPT = """You read a vendor datasheet and report what it offers for each requirement.
 You do not judge compliance and you do not compare anything.
 
@@ -57,6 +63,8 @@ For every requirement below return exactly one offer with the same req_id:
 - confidence: "low" if the value is inferred rather than stated, if several candidate values
   exist, if a table row or column looks mixed up, or if a numeric value has no unit written next
   to it while the requirement has a unit. Otherwise "high".
+- confidence_note: when confidence is "low", one short sentence saying what is unclear;
+  otherwise null.
 
 Do not convert units, calculate, or decide whether the requirement is met.
 

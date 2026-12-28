@@ -30,8 +30,9 @@ class PipelineResult:
 
 
 CSV_COLUMNS = ["clause_id", "req_id", "parameter", "operator", "required_value", "required_unit",
-               "spec_page", "spec_quote", "vendor", "status", "clause_status", "reason",
-               "offered_value", "offered_unit", "evidence_quote", "evidence_page"]
+               "spec_page", "spec_quote", "spec_confidence", "spec_confidence_note", "vendor", "status", "clause_status", "reason",
+               "offered_value", "offered_unit", "evidence_quote", "evidence_page",
+               "offer_confidence", "offer_confidence_note"]
 
 
 def matrix_rows(result: PipelineResult) -> list[dict[str, object]]:
@@ -46,10 +47,13 @@ def matrix_rows(result: PipelineResult) -> list[dict[str, object]]:
             "operator": r.operator,
             "required_value": "; ".join(r.value) if isinstance(r.value, list) else r.value,
             "required_unit": r.unit or "", "spec_page": r.page, "spec_quote": r.source_quote,
+            "spec_confidence": r.confidence, "spec_confidence_note": r.confidence_note or "",
             "vendor": v.vendor, "status": v.status, "clause_status": clause_status[(v.clause_id, v.vendor)],
             "reason": v.reason, "offered_value": v.offer.offered_value or "",
             "offered_unit": v.offer.offered_unit or "", "evidence_quote": v.offer.evidence_quote or "",
             "evidence_page": v.evidence_page or "",
+            "offer_confidence": v.offer.confidence if v.offer.offered_value is not None else "",
+            "offer_confidence_note": v.offer.confidence_note or "",
         })
     return rows
 

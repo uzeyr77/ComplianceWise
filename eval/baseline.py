@@ -14,8 +14,10 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from eval.run_eval import EVAL_DIR, find_inputs
-from eval.score import append_result, load_verdict_labels, score_verdicts, vendor_key, write_failures
+from eval.feature_score import verdict_cases
+from eval.report import append_history, write_report
+from eval.run_eval import EVAL_DIR, find_inputs, write_failures
+from eval.score import append_result, load_verdict_labels, score_verdicts, vendor_key
 from src.ingest import extract_pages, load_datasheet
 from src.llm import LLM
 from src.prompts import BASELINE_PROMPT, BASELINE_VERSION
@@ -56,15 +58,20 @@ def main(argv: list[str] | None = None) -> None:
     matrix = _Matrix.model_validate_json(text)
     predicted = {(r.clause_id, vendor_key(r.vendor)): r.verdict for r in matrix.rows}
     scored = score_verdicts(predicted, labels)
-    write_failures(scored.failures, EVAL_DIR / f"failures_{args.version}.csv")
-    append_result({
+    cases = verdict_cases(predicted, labels)
+    unlabelled = [f for f in scored.failures if f["expected"] == "UNLABELLED"]
+    write_failures(cases, unlabelled, EVAL_DIR / f"failures_{args.version}.csv")
+    row = {
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "version": args.version, "system": "baseline", "note": args.note, "model": llm.model,
         "prompt_versions": f"baseline={BASELINE_VERSION}",
         "false_complies": scored.false_complies, "verdict_accuracy": scored.accuracy,
         "labelled_rows": len(labels), "llm_calls": usage.calls, "input_tokens": usage.input_tokens,
         "output_tokens": usage.output_tokens, "seconds": round(time.monotonic() - started, 1),
-    })
+    }
+    append_result(row)
+    append_history(cases, row)
+    write_report()
     print(f"false_complies: {scored.false_complies}  verdict_accuracy: {scored.accuracy}")
 
 

@@ -85,8 +85,8 @@ class LLM:
         key = os.environ.get("GEMINI_API_KEY")
         if not key:
             raise LLMError("GEMINI_API_KEY is not set. Copy .env.example to .env and add your key.")
-        return cls(key, os.environ.get("GEMINI_MODEL", DEFAULT_MODEL),
-                   os.environ.get("GEMINI_EMBED_MODEL", DEFAULT_EMBED_MODEL),
+        return cls(key, os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL,
+                   os.environ.get("GEMINI_EMBED_MODEL") or DEFAULT_EMBED_MODEL,
                    thinking_level=os.environ.get("GEMINI_THINKING_LEVEL") or None)
 
     def _with_retry(self, call: Callable[[], T]) -> T:
