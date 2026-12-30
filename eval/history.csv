@@ -1,0 +1,145 @@
+timestamp,version,system,model,prompt_versions,feature,case,expected,actual,passed
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,2.1-duty-point,text 450 | 32 m3/h | m p1 conf=high,text The pump shall deliver a rated flow of not less than 450 m³/h at a total dynamic head of 32 m when handling the slurry defined in clause 2.3. p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,2.2-pump-speed,<= 900 rpm p1 conf=high,<= 900 rpm p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,2.3-slurry-sg,>= 1.6 p1 conf=high,>= 1.6 p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,3.1-wetted-parts,one_of high-chrome white iron min 27% Cr | natural rubber lined p1 conf=high,"text either high-chrome white iron with a minimum chromium content of 27%, or natural rubber lined p1 conf=high",no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,3.2-shaft-sleeve,== Type 316 stainless steel p1 conf=high,== Type 316 stainless steel p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,3.3-casing-pressure,>= 1000 kPa p1 conf=high,"text maximum allowable working pressure of not less than 1,000 kPa(g) at 40 °C p1 conf=high",no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,4.1-motor-rating,<= 110 kW p1 conf=high,<= 110 kW p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,4.2a-enclosure-type,== TEFC p1 conf=high,== TEFC p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,4.2b-ip-rating,>= IP55 p1 conf=high,>= IP55 p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,4.3-electrical-supply,== 4.16 | 3 | 60 kV | phase | Hz p1 conf=high,== 4.16 kV p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,5.1-electrical-cert,includes CSA | cUL p2 conf=high,one_of CSA|cUL p2 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,5.2-performance-test,text ANSI/HI 14.6 acceptance grade 2B p2 conf=high,== ANSI/HI 14.6 p2 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,6.1-shaft-seal,includes mechanical seal p2 conf=high,== heavy-duty slurry mechanical seal p2 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,6.2-noise,<= 85 dBA p2 conf=high,<= 85 dBA p2 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,requirement,6.3-mass,<= 3500 kg p2 conf=high,<= 3500 kg p2 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,2.1-duty-point @ Vendor A,480 | 33 m3/h | m p1 conf=high,480 m³/h @ 33 m TDH p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,2.1-duty-point @ Vendor B,128 | 30 l/s | m p1 conf=high,128 l/s @ 30 m p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,2.1-duty-point @ Vendor C,125 | 34 l/s | m p1 conf=high,125 l/s at 34 m p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,2.2-pump-speed @ Vendor A,850 rpm p1 conf=high,850 rpm p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,2.2-pump-speed @ Vendor B,920 rpm p1 conf=high,920 rpm p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,2.2-pump-speed @ Vendor C,880 p1 conf=low,880 p1 conf=low,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,2.3-slurry-sg @ Vendor A,1.65 p1 conf=high,1.65 p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,2.3-slurry-sg @ Vendor B,1.5 p1 conf=high,1.5 p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,2.3-slurry-sg @ Vendor C,NOT_STATED,NOT_STATED,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,3.1-wetted-parts @ Vendor A,natural rubber p1 conf=high,"Impeller: Natural rubber moulded on steel insert, Casing liners / throatbush: Natural rubber p1 conf=high",no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,3.1-wetted-parts @ Vendor B,high-chrome white iron 25% Cr p1 conf=high,High-chrome white iron (25% Cr) p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,3.1-wetted-parts @ Vendor C,"Hi-chrome alloy, Corvane grade A05 p1 conf=low","Hi-chrome alloy, Corvane grade A05 p1 conf=high",no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,3.2-shaft-sleeve @ Vendor A,304 SS p1 conf=high,304 SS p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,3.2-shaft-sleeve @ Vendor B,316L stainless steel p1 conf=low,316L stainless steel p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,3.2-shaft-sleeve @ Vendor C,316 SS | 410 SS p1 conf=low,316 SS p1 conf=low,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,3.3-casing-pressure @ Vendor A,10 bar p1 conf=high,10 bar bar p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,3.3-casing-pressure @ Vendor B,150 psi p1 conf=high,150 psi psi p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,3.3-casing-pressure @ Vendor C,0.9 MPa p1 conf=high,0.9 MPa p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.1-motor-rating @ Vendor A,150 HP p1 conf=high,150 HP p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.1-motor-rating @ Vendor B,90 kW p1 conf=high,90 kW p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.1-motor-rating @ Vendor C,110 kW p1 conf=high,110 kW p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.2a-enclosure-type @ Vendor A,TEFC p1 conf=high,TEFC p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.2a-enclosure-type @ Vendor B,TEFC p1 conf=high,TEFC p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.2a-enclosure-type @ Vendor C,TENV p1 conf=high,TENV p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.2b-ip-rating @ Vendor A,IP56 p1 conf=high,IP56 p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.2b-ip-rating @ Vendor B,IP54 p1 conf=high,IP54 p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.2b-ip-rating @ Vendor C,IP55 p1 conf=high,IP55 p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.3-electrical-supply @ Vendor A,4160 | 3 | 60 V | phase | Hz p1 conf=high,4160 V p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.3-electrical-supply @ Vendor B,600 | 3 | 60 V | phase | Hz p1 conf=high,600 V p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,4.3-electrical-supply @ Vendor C,4.16 | 3 | 50 kV | phase | Hz p1 conf=high,4.16 kV p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,5.1-electrical-cert @ Vendor A,UL | CE p2 conf=high,"UL, CE p2 conf=high",yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,5.1-electrical-cert @ Vendor B,CSA C/US | CE | ATEX p1 conf=high,"CSA C/US, CE, ATEX p1 conf=high",yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,5.1-electrical-cert @ Vendor C,cULus p1 conf=high,cULus p1 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,5.2-performance-test @ Vendor A,HI 14.6 Grade 1B p2 conf=high,HI 14.6 p2 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,5.2-performance-test @ Vendor B,NOT_STATED,NOT_STATED,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,5.2-performance-test @ Vendor C,ISO 9906 Grade 2B p1 conf=high,ISO 9906 p1 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,6.1-shaft-seal @ Vendor A,"Gland packing, water flushed p1 conf=high","Gland packing, water flushed p1 conf=high",yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,6.1-shaft-seal @ Vendor B,Cartridge mechanical seal p2 conf=low,Cartridge mechanical seal p2 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,6.1-shaft-seal @ Vendor C,Expeller (dynamic) seal with gland packing backup p2 conf=high,Expeller (dynamic) seal with gland packing backup p2 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,6.2-noise @ Vendor A,82 dBA p2 conf=high,82 dBA p2 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,6.2-noise @ Vendor B,88 dBA p2 conf=low,88 dB(A) p2 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,6.2-noise @ Vendor C,83 dBA p2 conf=low,83 dBA p2 conf=high,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,6.3-mass @ Vendor A,7500 lb p2 conf=high,"7,500 lb p2 conf=high",yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,6.3-mass @ Vendor B,3650 kg p2 conf=low,"3,650 kg p2 conf=high",no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,offer,6.3-mass @ Vendor C,3.4 t p2 conf=high,3.4 t p2 conf=high,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,2.1 @ Vendor A,NEEDS_REVIEW,NEEDS_REVIEW,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,2.1 @ Vendor B,NEEDS_REVIEW,NEEDS_REVIEW,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,2.1 @ Vendor C,NEEDS_REVIEW,NEEDS_REVIEW,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,2.2 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,2.2 @ Vendor B,DEVIATES,DEVIATES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,2.2 @ Vendor C,NEEDS_REVIEW,NEEDS_REVIEW,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,2.3 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,2.3 @ Vendor B,DEVIATES,DEVIATES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,2.3 @ Vendor C,NOT_STATED,NOT_STATED,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,3.1 @ Vendor A,COMPLIES,NEEDS_REVIEW,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,3.1 @ Vendor B,DEVIATES,NEEDS_REVIEW,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,3.1 @ Vendor C,NEEDS_REVIEW,NEEDS_REVIEW,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,3.2 @ Vendor A,DEVIATES,DEVIATES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,3.2 @ Vendor B,NEEDS_REVIEW,DEVIATES,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,3.2 @ Vendor C,NEEDS_REVIEW,NEEDS_REVIEW,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,3.3 @ Vendor A,COMPLIES,NEEDS_REVIEW,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,3.3 @ Vendor B,COMPLIES,NEEDS_REVIEW,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,3.3 @ Vendor C,DEVIATES,NEEDS_REVIEW,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,4.1 @ Vendor A,DEVIATES,DEVIATES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,4.1 @ Vendor B,COMPLIES,COMPLIES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,4.1 @ Vendor C,COMPLIES,COMPLIES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,4.2 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,4.2 @ Vendor B,DEVIATES,DEVIATES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,4.2 @ Vendor C,DEVIATES,DEVIATES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,4.3 @ Vendor A,COMPLIES,DEVIATES,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,4.3 @ Vendor B,DEVIATES,DEVIATES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,4.3 @ Vendor C,DEVIATES,DEVIATES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,5.1 @ Vendor A,DEVIATES,DEVIATES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,5.1 @ Vendor B,COMPLIES,DEVIATES,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,5.1 @ Vendor C,COMPLIES,DEVIATES,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,5.2 @ Vendor A,NEEDS_REVIEW,DEVIATES,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,5.2 @ Vendor B,NOT_STATED,NOT_STATED,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,5.2 @ Vendor C,NEEDS_REVIEW,DEVIATES,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,6.1 @ Vendor A,DEVIATES,DEVIATES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,6.1 @ Vendor B,NEEDS_REVIEW,NEEDS_REVIEW,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,6.1 @ Vendor C,DEVIATES,DEVIATES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,6.2 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,6.2 @ Vendor B,NEEDS_REVIEW,NEEDS_REVIEW,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,6.2 @ Vendor C,NEEDS_REVIEW,COMPLIES,no
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,6.3 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,6.3 @ Vendor B,NEEDS_REVIEW,NEEDS_REVIEW,yes
+2026-12-30T01:23:23+00:00,v1,pipeline,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,verdict,6.3 @ Vendor C,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,2.1 @ Vendor A,NEEDS_REVIEW,COMPLIES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,2.1 @ Vendor B,NEEDS_REVIEW,DEVIATES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,2.1 @ Vendor C,NEEDS_REVIEW,COMPLIES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,2.2 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,2.2 @ Vendor B,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,2.2 @ Vendor C,NEEDS_REVIEW,COMPLIES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,2.3 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,2.3 @ Vendor B,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,2.3 @ Vendor C,NOT_STATED,NOT_STATED,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,3.1 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,3.1 @ Vendor B,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,3.1 @ Vendor C,NEEDS_REVIEW,COMPLIES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,3.2 @ Vendor A,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,3.2 @ Vendor B,NEEDS_REVIEW,COMPLIES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,3.2 @ Vendor C,NEEDS_REVIEW,NEEDS_REVIEW,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,3.3 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,3.3 @ Vendor B,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,3.3 @ Vendor C,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,4.1 @ Vendor A,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,4.1 @ Vendor B,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,4.1 @ Vendor C,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,4.2 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,4.2 @ Vendor B,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,4.2 @ Vendor C,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,4.3 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,4.3 @ Vendor B,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,4.3 @ Vendor C,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,5.1 @ Vendor A,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,5.1 @ Vendor B,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,5.1 @ Vendor C,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,5.2 @ Vendor A,NEEDS_REVIEW,COMPLIES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,5.2 @ Vendor B,NOT_STATED,NOT_STATED,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,5.2 @ Vendor C,NEEDS_REVIEW,DEVIATES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,6.1 @ Vendor A,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,6.1 @ Vendor B,NEEDS_REVIEW,COMPLIES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,6.1 @ Vendor C,DEVIATES,DEVIATES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,6.2 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,6.2 @ Vendor B,NEEDS_REVIEW,DEVIATES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,6.2 @ Vendor C,NEEDS_REVIEW,DEVIATES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,6.3 @ Vendor A,COMPLIES,COMPLIES,yes
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,6.3 @ Vendor B,NEEDS_REVIEW,DEVIATES,no
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,gemini-3.6-flash,baseline=baseline-v1,verdict,6.3 @ Vendor C,COMPLIES,COMPLIES,yes

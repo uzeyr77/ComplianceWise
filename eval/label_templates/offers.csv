@@ -1,0 +1,8 @@
+req_key,vendor,value,unit,page,expected_confidence,notes
+5.1-motor,Vendor A,150,HP,1,high,
+5.2-enclosure,Vendor A,TEFC,,1,high,
+5.2-ip,Vendor A,IP56,,1,high,
+5.3-cert,Vendor A,"UL, CE",,1,high,
+3.3-speed,Vendor B,880,rpm,1,high,
+4.2-sleeve,Vendor C,NOT_STATED,,,,datasheet does not mention the sleeve
+5.1-motor,Vendor C,90,,1,low,number with no unit

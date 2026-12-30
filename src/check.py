@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import logging
+from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
 from pydantic import BaseModel, ValidationError
@@ -17,7 +18,7 @@ from src.ingest import quote_in
 from src.llm import Usage
 from src.models import ClauseVerdict, Datasheet, Offer, Page, Requirement, Status, Verdict
 from src.prompts import CHECK_PROMPT, CHECK_RETRY_NOTE
-from src.units import compare
+from src.units import check_condition, compare, strip_unit
 
 log = logging.getLogger(__name__)
 
@@ -37,6 +38,8 @@ class _OfferItem(BaseModel):
     evidence_quote: str | None
     page: int | None
     confidence: Literal["high", "low"]
+    confidence_note: str | None = None
+    condition: str | None = None
 
 
 class _OfferResult(BaseModel):
@@ -52,11 +55,11 @@ def datasheet_text(sheet: Datasheet) -> str:
 
 def requirements_json(requirements: list[Requirement]) -> str:
     rows = [{"req_id": r.req_id, "parameter": r.parameter, "operator": r.operator,
-             "value": r.value, "unit": r.unit} for r in requirements]
+             "value": r.value, "unit": r.unit, "condition": r.condition} for r in requirements]
     return json.dumps(rows, indent=1)
 
 
-def read_offers(llm: JsonLLM, requirements: list[Requirement], sheet: Datasheet
+def _ask_offers(llm: JsonLLM, requirements: list[Requirement], sheet: Datasheet
                 ) -> tuple[list[_OfferItem] | None, Usage]:
     """One LLM call (plus one retry on invalid output) for one vendor."""
     prompt = CHECK_PROMPT.format(requirements=requirements_json(requirements), vendor=sheet.vendor,
@@ -71,6 +74,39 @@ def read_offers(llm: JsonLLM, requirements: list[Requirement], sheet: Datasheet
             current = prompt + CHECK_RETRY_NOTE.format(error=str(exc)[:2000])
     log.error("Offers for %s failed validation twice; all rows go to NEEDS_REVIEW.", sheet.vendor)
     return None, usage
+
+
+@dataclass
+class DatasheetReading:
+    """Feature 2 output: what one datasheet offers for each requirement, before any verdict."""
+
+    vendor: str
+    offers: dict[str, Offer] = field(default_factory=dict)  # by req_id
+    problem: str | None = None  # set when the model output was unusable
+    usage: Usage = field(default_factory=Usage)
+
+
+def read_datasheet(llm: JsonLLM, requirements: list[Requirement], sheet: Datasheet) -> DatasheetReading:
+    """Read the offered value, unit, quote, page and confidence for every requirement (D10)."""
+    reading = DatasheetReading(vendor=sheet.vendor)
+    if not requirements:
+        return reading
+    items, reading.usage = _ask_offers(llm, requirements, sheet)
+    if items is None:
+        reading.problem = "model output invalid after retry"
+        return reading
+    known = {r.req_id: r for r in requirements}
+    for item in items:
+        req = known.get(item.req_id)
+        if req is None or item.req_id in reading.offers:
+            continue
+        reading.offers[item.req_id] = Offer(
+            req_id=req.req_id, clause_id=req.clause_id, vendor=sheet.vendor,
+            offered_value=strip_unit(item.offered_value, item.offered_unit), offered_unit=item.offered_unit,
+            evidence_quote=item.evidence_quote, page=item.page, confidence=item.confidence,
+            confidence_note=item.confidence_note if item.confidence == "low" else None,
+            condition=(item.condition or "").strip() or None)
+    return reading
 
 
 # ---------- verdict rules ----------
@@ -95,19 +131,28 @@ def decide_verdict(req: Requirement, offer: Offer, pages: list[Page]) -> Verdict
         return Verdict(req_id=req.req_id, clause_id=req.clause_id, vendor=offer.vendor,
                        status=status, reason=reason, offer=offer, evidence_page=page)
 
+    if req.confidence == "low":
+        note = f": {req.confidence_note}" if req.confidence_note else ""
+        return verdict("NEEDS_REVIEW", f"spec requirement extracted with low confidence{note}",
+                       find_quote_page(offer.evidence_quote, pages, offer.page))
     if not _stated(offer.offered_value):
         return verdict("NOT_STATED", f"datasheet does not state {req.parameter.lower()}")
     page = find_quote_page(offer.evidence_quote, pages, offer.page)
     if page is None:
         return verdict("NEEDS_REVIEW", "evidence quote not found in the datasheet text")
     if offer.confidence == "low":
-        return verdict("NEEDS_REVIEW", f"model reported low confidence reading {offer.offered_value!r}", page)
+        note = f": {offer.confidence_note}" if offer.confidence_note else ""
+        return verdict("NEEDS_REVIEW", f"low confidence reading {offer.offered_value!r}{note}", page)
     if req.operator == "text":
         return verdict("NEEDS_REVIEW", "text requirement: engineer to judge", page)
     result = compare(req, offer)
     if result.passed is None:
         return verdict("NEEDS_REVIEW", result.reason, page)
-    return verdict("COMPLIES" if result.passed else "DEVIATES", result.reason, page)
+    condition = check_condition(req.condition, offer.condition)
+    reason = f"{result.reason}; {condition.reason}" if condition.reason else result.reason
+    if condition.passed is None:
+        return verdict("NEEDS_REVIEW", reason, page)
+    return verdict("COMPLIES" if result.passed else "DEVIATES", reason, page)
 
 
 def _missing_offer(req: Requirement, vendor: str, why: str) -> Verdict:
@@ -119,24 +164,17 @@ def _missing_offer(req: Requirement, vendor: str, why: str) -> Verdict:
 
 def check_vendor(llm: JsonLLM, requirements: list[Requirement], sheet: Datasheet
                  ) -> tuple[list[Verdict], Usage]:
-    """Read offers for one vendor and decide a verdict for every requirement."""
-    if not requirements:
-        return [], Usage()
-    items, usage = read_offers(llm, requirements, sheet)
-    if items is None:
-        return [_missing_offer(r, sheet.vendor, "model output invalid after retry") for r in requirements], usage
-    by_id = {item.req_id: item for item in items}
+    """Feature 3: read one vendor's offers, then decide a verdict for every requirement."""
+    reading = read_datasheet(llm, requirements, sheet)
     verdicts = []
     for req in requirements:
-        item = by_id.get(req.req_id)
-        if item is None:
-            verdicts.append(_missing_offer(req, sheet.vendor, "model returned no offer for this requirement"))
-            continue
-        offer = Offer(req_id=req.req_id, clause_id=req.clause_id, vendor=sheet.vendor,
-                      offered_value=item.offered_value, offered_unit=item.offered_unit,
-                      evidence_quote=item.evidence_quote, page=item.page, confidence=item.confidence)
-        verdicts.append(decide_verdict(req, offer, sheet.pages))
-    return verdicts, usage
+        offer = reading.offers.get(req.req_id)
+        if offer is None:
+            why = reading.problem or "model returned no offer for this requirement"
+            verdicts.append(_missing_offer(req, sheet.vendor, why))
+        else:
+            verdicts.append(decide_verdict(req, offer, sheet.pages))
+    return verdicts, reading.usage
 
 
 def roll_up(verdicts: list[Verdict]) -> list[ClauseVerdict]:

@@ -1,0 +1,88 @@
+# Live evals: real Gemini calls on data/ against eval/labels/. Started by hand only
+# (Actions tab -> "Live eval" -> "Run workflow"), because the free tier allows about
+# 20 requests a day per model.
+#
+# Needs: the GEMINI_API_KEY repository secret, the test PDFs in data/ and the label files in
+# eval/labels/ committed to the repo. Results (results.csv, history.csv, report.md) are
+# committed back so the history builds up over time.
+name: Live eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Name for this run, e.g. v1 or extract-v5"
+        required: true
+      note:
+        description: "What changed since the last run"
+        required: false
+        default: ""
+      model:
+        description: "Gemini model (leave empty for the default)"
+        required: false
+        default: ""
+      consistency:
+        description: "Run the pipeline 3 times for the consistency metric (3x quota)"
+        type: boolean
+        default: false
+      baseline:
+        description: "Also run the single-prompt baseline (1 extra request)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-eval
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ inputs.model }}
+      VERSION: ${{ inputs.version }}
+      NOTE: ${{ inputs.note }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Check inputs
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Add the GEMINI_API_KEY repository secret."; exit 1; fi
+          if [ ! -f eval/labels/verdicts.csv ]; then echo "::error::Commit eval/labels/verdicts.csv first."; exit 1; fi
+          ls data/*.pdf
+      - name: Run pipeline eval
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.consistency }}" = "true" ]; then FLAGS="--consistency"; fi
+          python -m eval.run_eval --version "$VERSION" --note "$NOTE" $FLAGS
+      - name: Run baseline
+        if: inputs.baseline
+        run: python -m eval.baseline --version "$VERSION-baseline"
+      - name: Show report
+        if: always()
+        run: |
+          if [ -f eval/report.md ]; then cat eval/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Upload failures and run records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-${{ inputs.version }}
+          path: |
+            eval/failures_*.csv
+            runs/
+          if-no-files-found: ignore
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eval/results.csv eval/history.csv eval/report.md
+          git commit -m "Live eval results: $VERSION [skip ci]" || echo "Nothing to commit"
+          git push

@@ -1,0 +1,33 @@
+case,operator,required_value,required_unit,spec_confidence,offered_value,offered_unit,quote_in_datasheet,offer_confidence,expected_status,expected_reason_contains,notes
+hp_over_kw_limit,<=,110,kW,high,150,HP,yes,high,DEVIATES,150 HP = 111.9 kW > 110 kW,HP converted to kW before comparing
+kw_under_limit,<=,110,kW,high,100,kW,yes,high,COMPLIES,100 kW < 110 kW,
+kw_at_limit,<=,110,kW,high,110,kW,yes,high,COMPLIES,110 kW = 110 kW,the limit itself complies
+efficiency_above_min,>=,70,%,high,72,%,yes,high,COMPLIES,72 % > 70 %,
+efficiency_below_min,>=,70,%,high,68,%,yes,high,DEVIATES,68 % < 70 %,
+speed_over_max,<=,900,rpm,high,950,rpm,yes,high,DEVIATES,950 rpm > 900 rpm,
+flow_litres_per_second,>=,450,m3/h,high,125,l/s,yes,high,COMPLIES,125 l/s = 450 m3/h,125 l/s is exactly 450 m3/h
+flow_litres_just_short,>=,450,m3/h,high,124,l/s,yes,high,DEVIATES,124 l/s = 446.4 m3/h,
+voltage_kv_equals_v,==,600,V,high,0.6,kV,yes,high,COMPLIES,0.6 kV = 600 V,
+voltage_mismatch,==,600,V,high,480,V,yes,high,DEVIATES,480 V < 600 V,
+sleeve_304_vs_316,==,316 stainless steel,,high,304 SS,,yes,high,DEVIATES,does not match,near-identical grades never match
+sleeve_alias_match,==,316 stainless steel,,high,316 SS,,yes,high,COMPLIES,matches,stainless steel = SS alias
+enclosure_full_name,==,TEFC,,high,Totally enclosed fan cooled,,yes,high,COMPLIES,matches,
+enclosure_wrong_type,==,TEFC,,high,TENV,,yes,high,DEVIATES,does not match,
+ip56_meets_ip55,>=,IP55,,high,IP56,,yes,high,COMPLIES,IP56 meets IP55,
+ip65_fails_ip56,>=,IP56,,high,IP65,,yes,high,DEVIATES,does not meet,second digit 5 < 6 although 65 > 56
+ip54_fails_ip55,>=,IP55,,high,IP54,,yes,high,DEVIATES,does not meet,
+ipx5_unrated_digit,>=,IP55,,high,IPX5,,yes,high,NEEDS_REVIEW,does not rate a digit,X means not rated
+csa_missing,includes,CSA,,high,"UL, CE",,yes,high,DEVIATES,CSA not in offered [UL, CE],
+csa_present,includes,CSA,,high,"UL, CSA and CE",,yes,high,COMPLIES,includes CSA,
+one_of_allowed,one_of,316 SS|duplex,,high,Duplex,,yes,high,COMPLIES,matches,
+one_of_not_allowed,one_of,316 SS|duplex,,high,304 SS,,yes,high,DEVIATES,does not match,
+value_not_stated,<=,110,kW,high,,,no,high,NOT_STATED,does not state,datasheet silent
+quote_not_in_datasheet,<=,110,kW,high,100,kW,no,high,NEEDS_REVIEW,evidence quote not found,model quote missing from source
+offer_low_confidence,<=,110,kW,high,100,kW,yes,low,NEEDS_REVIEW,low confidence reading,even though 100 kW would comply
+spec_low_confidence,<=,110,kW,low,100,kW,yes,high,NEEDS_REVIEW,spec requirement extracted with low confidence,
+spec_low_and_not_stated,<=,110,kW,low,,,no,high,NEEDS_REVIEW,spec requirement extracted with low confidence,unclear spec wins over not stated
+duty_point_text,text,450 m3/h at 32 m TDH,,high,480 m3/h @ 33 m,,yes,high,NEEDS_REVIEW,engineer to judge,D8
+unknown_unit,<=,110,kW,high,150,zorks,yes,high,NEEDS_REVIEW,unknown unit,
+offer_missing_unit,<=,110,kW,high,100,,yes,high,NEEDS_REVIEW,unit missing,
+incompatible_units,<=,110,kW,high,900,rpm,yes,high,NEEDS_REVIEW,cannot be compared,
+non_numeric_offer,<=,110,kW,high,about 100,kW,yes,high,NEEDS_REVIEW,cannot read a number,

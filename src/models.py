@@ -37,6 +37,9 @@ class Requirement(BaseModel):
     unit: str | None  # "kW"
     page: int
     source_quote: str  # exact text from the spec
+    confidence: Literal["high", "low"] = "high"
+    confidence_note: str | None = None  # why the model was unsure, when confidence is low
+    condition: str | None = None  # measurement condition of the limit: "at 1 m", "at 40 °C"
 
 
 Status = Literal["COMPLIES", "DEVIATES", "NOT_STATED", "NEEDS_REVIEW"]
@@ -53,6 +56,8 @@ class Offer(BaseModel):
     evidence_quote: str | None
     page: int | None  # page the LLM stated
     confidence: Literal["high", "low"]
+    confidence_note: str | None = None  # why the model was unsure, when confidence is low
+    condition: str | None = None  # measurement condition the datasheet states with the value
 
 
 class Verdict(BaseModel):

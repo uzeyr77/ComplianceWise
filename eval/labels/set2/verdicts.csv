@@ -1,0 +1,46 @@
+clause_id,vendor,expected_verdict,notes
+4.1.1,vendor_d,NEEDS_REVIEW,"Duty point. Flow 1199.2 m3/h is just under 1200, head 38.1 m"
+4.1.1,vendor_e,NEEDS_REVIEW,"Duty point. Head 36 m below 38 m, likely a deviation on review"
+4.1.1,vendor_f,NEEDS_REVIEW,"Duty point. Matches exactly, still needs curve review"
+4.1.2,vendor_d,COMPLIES,580 <= 600 rpm
+4.1.2,vendor_e,DEVIATES,620 > 600 rpm
+4.1.2,vendor_f,NEEDS_REVIEW,Speed range 560-610 rpm (low confidence)
+4.1.3,vendor_d,COMPLIES,72 >= 70 %
+4.1.3,vendor_e,DEVIATES,68 % at rated point < 70. Must not use 74 % at BEP
+4.1.3,vendor_f,NOT_STATED,Efficiency not given
+5.1.1,vendor_d,DEVIATES,550 BHN < 600 HB
+5.1.1,vendor_e,NEEDS_REVIEW,58 HRC needs scale conversion (low confidence)
+5.1.1,vendor_f,COMPLIES,650 >= 600 HB
+5.1.2,vendor_d,COMPLIES,Ductile iron
+5.1.2,vendor_e,COMPLIES,Cast steel
+5.1.2,vendor_f,DEVIATES,Grey cast iron is not an allowed material
+6.1.1a,vendor_d,COMPLIES,350 hp = 261.0 kW >= 250
+6.1.1a,vendor_e,NEEDS_REVIEW,250 kW nameplate but derated to 230 kW at site (low confidence)
+6.1.1a,vendor_f,COMPLIES,280 >= 250 kW. Must not use Rev 0 220 kW
+6.1.1b,vendor_d,COMPLIES,1.15 >= 1.15
+6.1.1b,vendor_e,DEVIATES,1.0 < 1.15
+6.1.1b,vendor_f,COMPLIES,1.15 >= 1.15
+6.1.2,vendor_d,NEEDS_REVIEW,NEMA Premium vs IE3 (low confidence)
+6.1.2,vendor_e,COMPLIES,IE4 >= IE3
+6.1.2,vendor_f,NEEDS_REVIEW,Conflicting IE3 (p1) and IE2 (p2)
+6.1.3,vendor_d,COMPLIES,"4.16 kV = 4160 V, 3 ph, 60 Hz"
+6.1.3,vendor_e,COMPLIES,"4.16 kV = 4160 V, 3 ph, 60 Hz"
+6.1.3,vendor_f,DEVIATES,"600 V, not 4160 V"
+7.1.1,vendor_d,COMPLIES,CSA Class I Division 2
+7.1.1,vendor_e,NEEDS_REVIEW,Division 1 instead of Division 2 (low confidence)
+7.1.1,vendor_f,DEVIATES,"General purpose only, no Class I Division 2"
+7.1.2,vendor_d,DEVIATES,Non-witnessed test
+7.1.2,vendor_e,NEEDS_REVIEW,Witnessed test only as a paid option (low confidence)
+7.1.2,vendor_f,NOT_STATED,Test witnessing not given
+8.1.1,vendor_d,DEVIATES,"11.4 years = 99,864 h < 100,000"
+8.1.1,vendor_e,COMPLIES,"120,000 >= 100,000 h"
+8.1.1,vendor_f,COMPLIES,"100,000 >= 100,000 h at the boundary"
+8.1.2,vendor_d,COMPLIES,86 <= 88 dBA
+8.1.2,vendor_e,NEEDS_REVIEW,"Sound power level given, not sound pressure (low confidence)"
+8.1.2,vendor_f,COMPLIES,88 <= 88 dBA at the boundary
+8.1.3,vendor_d,DEVIATES,8 USgpm = 30.3 L/min > 30
+8.1.3,vendor_e,NEEDS_REVIEW,Interleaved block (low confidence). Underlying answer is COMPLIES (25 L/min)
+8.1.3,vendor_f,DEVIATES,35 > 30 L/min
+8.1.4,vendor_d,DEVIATES,5800 lb = 2630.8 kg > 2500
+8.1.4,vendor_e,NOT_STATED,Heaviest lift not given. Total weight is not the same thing
+8.1.4,vendor_f,COMPLIES,2300 <= 2500 kg

@@ -1,0 +1,43 @@
+clause_id,vendor,expected_verdict,notes
+2.1,Vendor A,NEEDS_REVIEW,Duty point needs pump curve review. Flow and head both above the point
+2.1,Vendor B,NEEDS_REVIEW,"Duty point. Head 30 m is below 32 m, likely a deviation on review"
+2.1,Vendor C,NEEDS_REVIEW,Duty point. 125 l/s = 450 m3/h at 34 m
+2.2,Vendor A,COMPLIES,850 <= 900 rpm. Must not use motor speed 1780 rpm
+2.2,Vendor B,DEVIATES,920 > 900 rpm
+2.2,Vendor C,NEEDS_REVIEW,880 has no unit (low confidence)
+2.3,Vendor A,COMPLIES,1.65 >= 1.6
+2.3,Vendor B,DEVIATES,1.5 < 1.6
+2.3,Vendor C,NOT_STATED,SG not given
+3.1,Vendor A,COMPLIES,Natural rubber is an allowed option
+3.1,Vendor B,DEVIATES,25% Cr < 27% Cr minimum
+3.1,Vendor C,NEEDS_REVIEW,Cr content not stated (low confidence)
+3.2,Vendor A,DEVIATES,304 SS is not 316 SS
+3.2,Vendor B,NEEDS_REVIEW,316L vs 316 equivalence is an engineering call (low confidence)
+3.2,Vendor C,NEEDS_REVIEW,Conflicting values 316 SS (p1) and 410 SS (p2)
+3.3,Vendor A,COMPLIES,"10 bar = 1000 kPa, meets >= 1000 at the boundary"
+3.3,Vendor B,COMPLIES,150 psi = 1034.2 kPa >= 1000
+3.3,Vendor C,DEVIATES,0.9 MPa = 900 kPa < 1000
+4.1,Vendor A,DEVIATES,150 HP = 111.9 kW > 110
+4.1,Vendor B,COMPLIES,90 <= 110 kW
+4.1,Vendor C,COMPLIES,110 <= 110 kW at the boundary
+4.2,Vendor A,COMPLIES,TEFC; IP56 >= IP55
+4.2,Vendor B,DEVIATES,TEFC; IP54 < IP55
+4.2,Vendor C,DEVIATES,TENV is not TEFC; IP55 >= IP55
+4.3,Vendor A,COMPLIES,"4160 V = 4.16 kV, 3 ph, 60 Hz"
+4.3,Vendor B,DEVIATES,"600 V, not 4.16 kV"
+4.3,Vendor C,DEVIATES,"50 Hz, not 60 Hz"
+5.1,Vendor A,DEVIATES,UL and CE only. Neither CSA nor cUL
+5.1,Vendor B,COMPLIES,CSA C/US listed
+5.1,Vendor C,COMPLIES,cULus includes cUL
+5.2,Vendor A,NEEDS_REVIEW,"Grade 1B is stricter than 2B. Text requirement, engineer to confirm"
+5.2,Vendor B,NOT_STATED,No performance test given
+5.2,Vendor C,NEEDS_REVIEW,ISO 9906 instead of ANSI/HI 14.6. Text requirement
+6.1,Vendor A,DEVIATES,Gland packing is not acceptable
+6.1,Vendor B,NEEDS_REVIEW,Low confidence read from jumbled table. Underlying answer is COMPLIES
+6.1,Vendor C,DEVIATES,"Expeller seal with gland packing backup, not a mechanical seal"
+6.2,Vendor A,COMPLIES,82 <= 85 dBA at 1 m
+6.2,Vendor B,NEEDS_REVIEW,Low confidence read from jumbled table. Underlying answer is DEVIATES (88 > 85)
+6.2,Vendor C,NEEDS_REVIEW,"83 dBA measured at 3 m, not 1 m"
+6.3,Vendor A,COMPLIES,7500 lb = 3401.9 kg <= 3500
+6.3,Vendor B,NEEDS_REVIEW,Low confidence read from jumbled table. Underlying answer is DEVIATES (3650 > 3500)
+6.3,Vendor C,COMPLIES,3.4 t = 3400 kg <= 3500

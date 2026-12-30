@@ -7,7 +7,7 @@ from typing import Protocol
 
 from pydantic import BaseModel, ValidationError
 
-from src.extract import format_clauses
+from src.extract import clause_number, format_clauses
 from src.llm import Usage
 from src.models import Chunk
 from src.prompts import QA_PROMPT
@@ -61,7 +61,8 @@ def answer_question(llm: QALLM, index: HybridIndex, question: str) -> QAAnswer:
     except ValidationError:
         return refuse()
     pages = {c.clause_id: c.page for c in chunks if c.clause_id}
-    if not result.found or not result.citations or any(c.clause_id not in pages for c in result.citations):
+    cited = [clause_number(c.clause_id) for c in result.citations]
+    if not result.found or not cited or any(c not in pages for c in cited):
         return refuse()
-    citations = list(dict.fromkeys((c.clause_id, pages[c.clause_id]) for c in result.citations))
+    citations = list(dict.fromkeys((c, pages[c]) for c in cited))
     return QAAnswer(question, result.answer.strip(), True, citations, chunks, usage)

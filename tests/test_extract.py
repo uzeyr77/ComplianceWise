@@ -16,9 +16,9 @@ CHUNKS = [
 ]
 
 
-def item(clause_id, parameter, operator, value, unit, quote):
+def item(clause_id, parameter, operator, value, unit, quote, confidence="high"):
     return {"clause_id": clause_id, "parameter": parameter, "operator": operator,
-            "value": value, "unit": unit, "source_quote": quote}
+            "value": value, "unit": unit, "source_quote": quote, "confidence": confidence}
 
 
 GOOD = {"requirements": [
@@ -36,6 +36,13 @@ def test_one_call_per_section_and_multi_requirement_clause():
     assert result.requirements[0].value == 110.0 and result.requirements[0].page == 2
     assert "[clause 5.2 | page 2]" in llm.prompts[0]
     assert "SECTION 5 - MOTOR" in llm.prompts[0]
+
+
+def test_decorated_clause_id_is_reduced_to_number():
+    data = {"requirements": [item("clause 5.1 | page 2", "Motor rating", "<=", 110, "kW",
+                                  "Motor rating shall not exceed 110 kW.")]}
+    reqs = extract_requirements(FakeLLM([data]), CHUNKS).requirements
+    assert [(r.clause_id, r.req_id) for r in reqs] == [("5.1", "5.1#1")]
 
 
 def test_fabricated_quote_is_dropped():
@@ -66,7 +73,8 @@ def test_section_skipped_after_second_failure():
 def test_falls_back_to_split_schema_on_400():
     split = {"requirements": [
         {"clause_id": "5.3", "parameter": "Certification", "operator": "includes",
-         "value_list": ["CSA"], "unit": None, "source_quote": "CSA certified"}]}
+         "value_list": ["CSA"], "unit": None, "source_quote": "CSA certified",
+         "confidence": "high"}]}
     chunks = [Chunk(doc_id="s", clause_id="5.3", section_title=M, page=2,
                     text=f"{M}\n5.3  Motor shall be CSA certified.")]
     llm = FakeLLM([LLMError("schema", 400), split])

@@ -1,0 +1,7 @@
+clause_id,vendor,expected_verdict,notes
+3.1,Vendor A,NEEDS_REVIEW,duty point
+5.1,Vendor A,DEVIATES,150 HP = 111.9 kW > 110 kW
+5.2,Vendor A,COMPLIES,TEFC and IP56 both meet 5.2
+5.3,Vendor A,DEVIATES,no CSA
+4.2,Vendor C,NOT_STATED,
+5.1,Vendor C,NEEDS_REVIEW,low-confidence reading

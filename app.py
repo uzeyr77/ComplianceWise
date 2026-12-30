@@ -47,8 +47,13 @@ def show_requirements(result: PipelineResult) -> None:
     st.subheader("Extracted requirements")
     st.dataframe([{"clause": r.clause_id, "parameter": r.parameter, "operator": r.operator,
                    "value": "; ".join(r.value) if isinstance(r.value, list) else r.value,
-                   "unit": r.unit or "", "page": r.page, "spec quote": r.source_quote}
+                   "unit": r.unit or "", "page": r.page, "confidence": r.confidence.upper(),
+                   "why unsure": r.confidence_note or "", "spec quote": r.source_quote}
                   for r in result.extraction.requirements], hide_index=True, width="stretch")
+    low = [r.clause_id for r in result.extraction.requirements if r.confidence == "low"]
+    if low:
+        st.warning(f"{len(low)} requirement(s) extracted with LOW confidence (clauses "
+                   f"{', '.join(dict.fromkeys(low))}); their verdicts are NEEDS_REVIEW.")
     if result.extraction.skipped_sections:
         st.warning("Sections skipped after invalid model output: "
                    + ", ".join(result.extraction.skipped_sections))
@@ -81,8 +86,9 @@ def show_matrix(result: PipelineResult) -> None:
                 for v in cv.verdicts:
                     quote = v.offer.evidence_quote or "(no quote)"
                     page = f", page {v.evidence_page}" if v.evidence_page else ""
+                    low = " (LOW confidence)" if v.offer.confidence == "low" and v.offer.offered_value else ""
                     st.markdown(f"- {reqs[v.req_id].parameter}: **{v.status}** — {v.reason}  \n"
-                                f"  Datasheet{page}: “{quote}”")
+                                f"  Datasheet{page}{low}: “{quote}”")
 
 
 def show_qa(result: PipelineResult) -> None:

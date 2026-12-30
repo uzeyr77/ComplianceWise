@@ -1,0 +1,46 @@
+req_key,vendor,value,unit,page,expected_confidence,notes
+4.1.1-duty-point,vendor_d,5280 | 125,USgpm | ft,1,high,5280 USgpm = 1199.2 m3/h; 125 ft = 38.1 m
+4.1.1-duty-point,vendor_e,1250 | 36,m3/h | m,1,high,Head 36 m is below 38 m
+4.1.1-duty-point,vendor_f,1200 | 38,m3/h | m,1,high,Matches the point exactly
+4.1.2-pump-speed,vendor_d,580,rpm,1,high,
+4.1.2-pump-speed,vendor_e,620,rpm,1,high,
+4.1.2-pump-speed,vendor_f,560-610,rpm,1,low,"Speed range, not a rated-point speed. Top of range exceeds 600"
+4.1.3-efficiency,vendor_d,72,%,1,high,At rated point
+4.1.3-efficiency,vendor_e,68,%,1,high,"Decoy: 74 % on the line above is at BEP, not the rated point"
+4.1.3-efficiency,vendor_f,,,,,Not in datasheet
+5.1.1-impeller-hardness,vendor_d,550,BHN,1,high,BHN is the same scale as HB
+5.1.1-impeller-hardness,vendor_e,58,HRC,1,low,"Rockwell C, not Brinell. Conversion is non-linear, approx 615 HB"
+5.1.1-impeller-hardness,vendor_f,650,HB,1,high,
+5.1.2-casing-material,vendor_d,Ductile iron ASTM A536 65-45-12,,1,high,
+5.1.2-casing-material,vendor_e,Cast steel,,1,high,
+5.1.2-casing-material,vendor_f,Grey cast iron,,1,high,Neither ductile iron nor cast steel
+6.1.1a-motor-rating,vendor_d,350,hp,1,high,350 hp = 261.0 kW
+6.1.1a-motor-rating,vendor_e,250,kW,1,low,Footnote: derated to 230 kW at site conditions
+6.1.1a-motor-rating,vendor_f,280,kW,1,high,Decoy: 'Rev 0 offered 220 kW' is superseded
+6.1.1b-service-factor,vendor_d,1.15,,1,high,
+6.1.1b-service-factor,vendor_e,1.0,,1,high,
+6.1.1b-service-factor,vendor_f,1.15,,1,high,
+6.1.2-efficiency-class,vendor_d,NEMA Premium,,1,low,NEMA Premium is roughly equivalent to IE3 but is a different scheme
+6.1.2-efficiency-class,vendor_e,IE4,,1,high,
+6.1.2-efficiency-class,vendor_f,IE3 | IE2,,1 | 2,low,"Conflict: IE3 in page 1 summary, IE2 in page 2 motor detail"
+6.1.3-electrical-supply,vendor_d,4.16 | 3 | 60,kV | phase | Hz,1,high,4.16 kV = 4160 V
+6.1.3-electrical-supply,vendor_e,4.16 | 3 | 60,kV | phase | Hz,1,high,4.16 kV = 4160 V
+6.1.3-electrical-supply,vendor_f,600 | 3 | 60,V | phase | Hz,1,high,
+7.1.1-hazloc-cert,vendor_d,"CSA, Class I Div 2",,1,high,Div 2 = Division 2
+7.1.1-hazloc-cert,vendor_e,"cULus, Class I Div 1",,1,low,"Division 1 rating generally covers Division 2, but it is an engineering call"
+7.1.1-hazloc-cert,vendor_f,CSA (general purpose),,1,high,No hazardous location rating
+7.1.2-witnessed-test,vendor_d,"Non-witnessed, certified curve supplied",,2,high,Trap: contains the word 'witnessed'
+7.1.2-witnessed-test,vendor_e,Witnessed test available at extra cost,,1,low,"Offered as a paid option, not included"
+7.1.2-witnessed-test,vendor_f,,,,,Not in datasheet
+8.1.1-bearing-life,vendor_d,11.4,year,2,high,"11.4 years x 8760 h = 99,864 h"
+8.1.1-bearing-life,vendor_e,120000,h,2,high,Written 'L10h 120 000' with a space as the thousands separator
+8.1.1-bearing-life,vendor_f,100000,h,2,high,Exactly on the limit
+8.1.2-noise,vendor_d,86,dBA,2,high,At 1 m
+8.1.2-noise,vendor_e,98,dBA,2,low,"Sound POWER level, not sound pressure. Not comparable. Also in the interleaved block"
+8.1.2-noise,vendor_f,88,dBA,2,high,"At 1 m, exactly on the limit"
+8.1.3-seal-water,vendor_d,8,USgpm,2,high,8 USgpm = 30.3 L/min
+8.1.3-seal-water,vendor_e,1.5,m3/h,2,low,Interleaved two-column block. 1.5 m3/h = 25 L/min
+8.1.3-seal-water,vendor_f,35,L/min,2,high,
+8.1.4-heaviest-lift,vendor_d,5800,lb,2,high,5800 lb = 2630.8 kg
+8.1.4-heaviest-lift,vendor_e,,,,,"Not in datasheet. Decoy: Total weight 8,400 kg is not the heaviest lift"
+8.1.4-heaviest-lift,vendor_f,2300,kg,2,high,"Casing half. Decoy: total weight 9,100 kg"

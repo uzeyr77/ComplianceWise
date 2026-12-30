@@ -20,7 +20,7 @@ SHEET = "VENDOR A\nShaft sleeve ........ 304 SS\nMotor ............... 150 HP, T
 
 def r(clause, param, op, value, unit, quote):
     return {"clause_id": clause, "parameter": param, "operator": op, "value": value,
-            "unit": unit, "source_quote": quote}
+            "unit": unit, "source_quote": quote, "confidence": "high"}
 
 
 def o(rid, value, unit, quote):
