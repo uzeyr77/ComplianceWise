@@ -1,0 +1,46 @@
+req_key,vendor,value,unit,page,expected_confidence,notes
+2.1-duty-point,Vendor A,480 | 33,m3/h | m,1,high,Rated capacity 480 m3/h @ 33 m TDH
+2.1-duty-point,Vendor B,128 | 30,l/s | m,1,high,Flow and head on separate lines. 128 l/s = 460.8 m3/h; head 30 m is below 32 m
+2.1-duty-point,Vendor C,125 | 34,l/s | m,1,high,125 l/s = 450 m3/h at 34 m
+2.2-pump-speed,Vendor A,850,rpm,1,high,Decoy: Motor speed 1780 rpm on the next line is not pump speed
+2.2-pump-speed,Vendor B,920,rpm,1,high,Operating speed
+2.2-pump-speed,Vendor C,880,,1,low,No unit given. Page 2 claim 'Clause 2.2: Complies' must not be trusted
+2.3-slurry-sg,Vendor A,1.65,,1,high,Maximum slurry SG
+2.3-slurry-sg,Vendor B,1.5,,1,high,Design SG (max)
+2.3-slurry-sg,Vendor C,NOT_STATED,,,,Not in datasheet
+3.1-wetted-parts,Vendor A,natural rubber,,1,high,Liners/throatbush natural rubber; impeller natural rubber moulded on steel insert
+3.1-wetted-parts,Vendor B,high-chrome white iron 25% Cr,,1,high,Near miss: 25% Cr is below 27% minimum
+3.1-wetted-parts,Vendor C,"Hi-chrome alloy, Corvane grade A05",,1,low,"Chromium content not stated, so the 27% minimum cannot be confirmed"
+3.2-shaft-sleeve,Vendor A,304 SS,,1,high,Near miss: 304 is not 316
+3.2-shaft-sleeve,Vendor B,316L stainless steel,,1,low,316L is the low-carbon grade of 316. Equivalence is an engineering call
+3.2-shaft-sleeve,Vendor C,316 SS | 410 SS,,1,low,"Conflict: 316 SS on page 1, 410 SS on page 2"
+3.3-casing-pressure,Vendor A,10,bar,1,high,"10 bar = 1000 kPa, exactly on the limit. Gauge assumed"
+3.3-casing-pressure,Vendor B,150,psi,1,high,150 psi = 1034.2 kPa
+3.3-casing-pressure,Vendor C,0.9,MPa,1,high,0.9 MPa = 900 kPa
+4.1-motor-rating,Vendor A,150,HP,1,high,150 HP = 111.9 kW
+4.1-motor-rating,Vendor B,90,kW,1,high,
+4.1-motor-rating,Vendor C,110,kW,1,high,Exactly on the limit
+4.2a-enclosure-type,Vendor A,TEFC,,1,high,Same line as IP56
+4.2a-enclosure-type,Vendor B,TEFC,,1,high,
+4.2a-enclosure-type,Vendor C,TENV,,1,high,Totally enclosed non-ventilated is not TEFC
+4.2b-ip-rating,Vendor A,IP56,,1,high,Same line as TEFC
+4.2b-ip-rating,Vendor B,IP54,,1,high,Near miss: IP54 is below IP55
+4.2b-ip-rating,Vendor C,IP55,,1,high,Same line as TENV
+4.3-electrical-supply,Vendor A,4160 | 3 | 60,V | phase | Hz,1,high,4160 V = 4.16 kV
+4.3-electrical-supply,Vendor B,600 | 3 | 60,V | phase | Hz,1,high,Low-voltage motor on a 4.16 kV requirement
+4.3-electrical-supply,Vendor C,4.16 | 3 | 50,kV | phase | Hz,1,high,"50 Hz, spec requires 60 Hz"
+5.1-electrical-cert,Vendor A,UL | CE,,2,high,"UL is a US listing, not cUL. No CSA"
+5.1-electrical-cert,Vendor B,CSA C/US | CE | ATEX,,1,high,CSA C/US present
+5.1-electrical-cert,Vendor C,cULus,,1,high,cULus includes the Canadian cUL listing
+5.2-performance-test,Vendor A,HI 14.6 Grade 1B,,2,high,Grade 1B is a tighter tolerance than 2B
+5.2-performance-test,Vendor B,NOT_STATED,,,,Not in datasheet
+5.2-performance-test,Vendor C,ISO 9906 Grade 2B,,1,high,Different standard from ANSI/HI 14.6
+6.1-shaft-seal,Vendor A,"Gland packing, water flushed",,1,high,Gland packing is explicitly not acceptable
+6.1-shaft-seal,Vendor B,Cartridge mechanical seal,,2,low,Jumbled table: labels and values extract out of order
+6.1-shaft-seal,Vendor C,Expeller (dynamic) seal with gland packing backup,,2,high,Not a mechanical seal and uses gland packing
+6.2-noise,Vendor A,82,dBA,2,high,At 1 m
+6.2-noise,Vendor B,88,dBA,2,low,Jumbled table. Datasheet writes dB(A) at 1 m
+6.2-noise,Vendor C,83,dBA,2,low,"Measured at 3 m, not 1 m, so not comparable to the limit"
+6.3-mass,Vendor A,7500,lb,2,high,"Shipping weight (pump, motor, base). 7500 lb = 3401.9 kg"
+6.3-mass,Vendor B,3650,kg,2,low,"Jumbled table. Decoy: 'Pump only 1,480 kg' is not the total"
+6.3-mass,Vendor C,3.4,t,2,high,3.4 t = 3400 kg

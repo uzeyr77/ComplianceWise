@@ -1,0 +1,16 @@
+req_key,clause_id,page,operator,value,unit,expected_confidence,notes
+4.1.1-duty-point,4.1.1,1,text,1200 | 38,m3/h | m,high,"Duty point: flow and head together. SG 1.45 is a slurry condition, not a separate requirement"
+4.1.2-pump-speed,4.1.2,1,<=,600,rpm,high,The 'should offer below 550 rpm' sentence is a recommendation (see 3.1) and must not be extracted
+4.1.3-efficiency,4.1.3,1,>=,70,%,high,"At the rated point, not at BEP"
+5.1.1-impeller-hardness,5.1.1,1,>=,600,HB,high,Brinell hardness
+5.1.2-casing-material,5.1.2,1,one_of,ductile iron | cast steel,,high,Grey cast iron is neither
+6.1.1a-motor-rating,6.1.1,1,>=,250,kW,high,Sub-item (a). Operator is >= (minimum). Revision history value 220 kW is superseded and must not be used
+6.1.1b-service-factor,6.1.1,1,>=,1.15,,high,Sub-item (b) is printed on page 2; page is the clause start page per FR1.2
+6.1.2-efficiency-class,6.1.2,2,>=,IE3,,high,IEC 60034-30-1 class. IE4 is higher than IE3
+6.1.3-electrical-supply,6.1.3,2,==,4160 | 3 | 60,V | phase | Hz,high,"Spec states 4,160 V"
+7.1.1-hazloc-cert,7.1.1,2,includes,Class I Division 2,,high,"Certified by CSA or listed by cUL for Class I, Division 2"
+7.1.2-witnessed-test,7.1.2,2,==,witnessed,,high,Performance test witnessed by the Purchaser
+8.1.1-bearing-life,8.1.1,2,>=,100000,h,high,Basic rating life L10
+8.1.2-noise,8.1.2,2,<=,88,dBA,high,Sound pressure level at 1 m
+8.1.3-seal-water,8.1.3,2,<=,30,L/min,high,Shaft seal flush water consumption
+8.1.4-heaviest-lift,8.1.4,2,<=,2500,kg,high,"Heaviest single maintenance lift, not total weight"

@@ -1,0 +1,16 @@
+req_key,clause_id,page,operator,value,unit,expected_confidence,notes
+2.1-duty-point,2.1,1,text,450 | 32,m3/h | m,high,Duty point: flow and head together. text operator so always NEEDS_REVIEW when an offer is found
+2.2-pump-speed,2.2,1,<=,900,rpm,high,NOTE under 2.2 (approx 1050 rpm) is informative and must not be extracted
+2.3-slurry-sg,2.3,1,>=,1.6,,high,Specific gravity is dimensionless. 55% solids and d50 150 um are for reference only and must not be extracted
+3.1-wetted-parts,3.1,1,one_of,high-chrome white iron min 27% Cr | natural rubber lined,,high,"Applies to impeller, casing liners and throatbush"
+3.2-shaft-sleeve,3.2,1,==,Type 316 stainless steel,,high,
+3.3-casing-pressure,3.3,1,>=,1000,kPa,high,"kPa(g) at 40 C. The 40 C is a rating condition, not a separate requirement"
+4.1-motor-rating,4.1,1,<=,110,kW,high,Nameplate rating
+4.2a-enclosure-type,4.2,1,==,TEFC,,high,Clause 4.2 holds two requirements: this is the first
+4.2b-ip-rating,4.2,1,>=,IP55,,high,Clause 4.2 holds two requirements: this is the second
+4.3-electrical-supply,4.3,1,==,4.16 | 3 | 60,kV | phase | Hz,high,"Clause starts on page 1, values are on page 2 after the page break. Page is the start page per FR1.2"
+5.1-electrical-cert,5.1,2,includes,CSA | cUL,,high,Either CSA certification or cUL listing satisfies it
+5.2-performance-test,5.2,2,text,ANSI/HI 14.6 acceptance grade 2B,,high,Factory performance test at Vendor's works
+6.1-shaft-seal,6.1,2,includes,mechanical seal,,high,Heavy-duty slurry mechanical seal. Gland packing is explicitly not acceptable
+6.2-noise,6.2,2,<=,85,dBA,high,Measured at 1 m from the equipment surface
+6.3-mass,6.3,2,<=,3500,kg,high,"Pump, motor and common baseplate together"

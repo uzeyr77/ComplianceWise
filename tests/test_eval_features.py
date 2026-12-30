@@ -177,3 +177,11 @@ def test_label_templates_load_with_the_real_scorer():
     assert load_verdict_labels(folder / "verdicts.csv") and load_qa_labels(folder / "qa.csv")
     assert any(r.expected_confidence == "low" for r in reqs)
     assert any(o.value == "NOT_STATED" for o in offers)
+
+
+def test_document_sets_use_separate_folders(tmp_path, monkeypatch):
+    from eval import run_eval
+    monkeypatch.setattr(run_eval, "EVAL_DIR", tmp_path)
+    data, labels, out = run_eval.set_dirs("set2")
+    assert (data.name, labels.name, out) == ("set2", "set2", tmp_path / "set2")
+    assert run_eval.set_dirs(None)[2] == tmp_path

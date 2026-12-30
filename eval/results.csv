@@ -1,0 +1,3 @@
+timestamp,version,system,note,model,prompt_versions,extraction_recall,false_complies,verdict_accuracy,citation_correctness,requirement_accuracy,requirement_low_conf_recall,offer_accuracy,offer_low_conf_recall,consistency,qa_refusal,qa_accuracy,labelled_rows,llm_calls,input_tokens,output_tokens,seconds
+2026-12-30T01:23:23+00:00,v1,pipeline,first labelled run,gemini-3.6-flash,extract=extract-v4;check=check-v2;qa=qa-v2,1.0000,1,0.7143,0.9508,0.5333,,0.6000,0.2500,,,,42,9,11126,36898,503.8000
+2026-12-30T01:24:21+00:00,baseline-v1,baseline,"single prompt, same documents and labels",gemini-3.6-flash,baseline=baseline-v1,,7,0.7143,,,,,,,,,42,1,2245,8631,42.9000

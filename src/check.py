@@ -18,7 +18,7 @@ from src.ingest import quote_in
 from src.llm import Usage
 from src.models import ClauseVerdict, Datasheet, Offer, Page, Requirement, Status, Verdict
 from src.prompts import CHECK_PROMPT, CHECK_RETRY_NOTE
-from src.units import compare
+from src.units import check_condition, compare, strip_unit
 
 log = logging.getLogger(__name__)
 
@@ -39,6 +39,7 @@ class _OfferItem(BaseModel):
     page: int | None
     confidence: Literal["high", "low"]
     confidence_note: str | None = None
+    condition: str | None = None
 
 
 class _OfferResult(BaseModel):
@@ -54,7 +55,7 @@ def datasheet_text(sheet: Datasheet) -> str:
 
 def requirements_json(requirements: list[Requirement]) -> str:
     rows = [{"req_id": r.req_id, "parameter": r.parameter, "operator": r.operator,
-             "value": r.value, "unit": r.unit} for r in requirements]
+             "value": r.value, "unit": r.unit, "condition": r.condition} for r in requirements]
     return json.dumps(rows, indent=1)
 
 
@@ -101,9 +102,10 @@ def read_datasheet(llm: JsonLLM, requirements: list[Requirement], sheet: Datashe
             continue
         reading.offers[item.req_id] = Offer(
             req_id=req.req_id, clause_id=req.clause_id, vendor=sheet.vendor,
-            offered_value=item.offered_value, offered_unit=item.offered_unit,
+            offered_value=strip_unit(item.offered_value, item.offered_unit), offered_unit=item.offered_unit,
             evidence_quote=item.evidence_quote, page=item.page, confidence=item.confidence,
-            confidence_note=item.confidence_note if item.confidence == "low" else None)
+            confidence_note=item.confidence_note if item.confidence == "low" else None,
+            condition=(item.condition or "").strip() or None)
     return reading
 
 
@@ -146,7 +148,11 @@ def decide_verdict(req: Requirement, offer: Offer, pages: list[Page]) -> Verdict
     result = compare(req, offer)
     if result.passed is None:
         return verdict("NEEDS_REVIEW", result.reason, page)
-    return verdict("COMPLIES" if result.passed else "DEVIATES", result.reason, page)
+    condition = check_condition(req.condition, offer.condition)
+    reason = f"{result.reason}; {condition.reason}" if condition.reason else result.reason
+    if condition.passed is None:
+        return verdict("NEEDS_REVIEW", reason, page)
+    return verdict("COMPLIES" if result.passed else "DEVIATES", reason, page)
 
 
 def _missing_offer(req: Requirement, vendor: str, why: str) -> Verdict:
